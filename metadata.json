@@ -1,0 +1,6 @@
+{
+  "name": "College Time Table Management System",
+  "description": "A full-stack College Time Table Management System with role-based Admin, Faculty, and Student dashboards, manual and automatic conflict-free timetable scheduling, and MySQL/SQLite persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
