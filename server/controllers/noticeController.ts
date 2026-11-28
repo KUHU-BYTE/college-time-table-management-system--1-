@@ -20,11 +20,15 @@ export async function listNotices(req: AuthenticatedRequest, res: Response): Pro
 export async function createNotice(req: AuthenticatedRequest, res: Response): Promise<void> {
   try {
     const { title, message, target_role } = req.body;
-    if (!title || !message) {
+    if (typeof title !== 'string' || typeof message !== 'string' || !title.trim() || !message.trim()) {
       res.status(400).json({ error: 'Notice title and message are required.' });
       return;
     }
-    const role = target_role || 'ALL';
+    const role = typeof target_role === 'string' ? target_role.trim().toUpperCase() : 'ALL';
+    if (!['ALL', 'FACULTY', 'STUDENT'].includes(role)) {
+      res.status(400).json({ error: 'Invalid notice audience.' });
+      return;
+    }
     const result = await db.execute(
       `INSERT INTO notices (title, message, target_role, created_by) VALUES (?, ?, ?, ?)`,
       [title.trim(), message.trim(), role, req.user?.userId ?? null]

@@ -22,6 +22,7 @@ export const SettingsPage: React.FC = () => {
   const [semesters, setSemesters] = useState<Semester[]>([]);
 
   const [newNotice, setNewNotice] = useState({ title: '', message: '', target_role: 'ALL' });
+  const [publishingNotice, setPublishingNotice] = useState(false);
   const [newCourse, setNewCourse] = useState({ course_code: '', course_name: '', department: '' });
   const [newSection, setNewSection] = useState({ course_id: '', semester_id: '', section_name: '', strength: '60' });
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
@@ -58,13 +59,27 @@ export const SettingsPage: React.FC = () => {
 
   const handlePublishNotice = async (e: React.FormEvent) => {
     e.preventDefault();
+    const title = newNotice.title.trim();
+    const message = newNotice.message.trim();
+    if (!title || !message) {
+      setFeedback({ type: 'error', text: 'Notice title and message are required.' });
+      return;
+    }
+
+    setPublishingNotice(true);
     try {
-      await api.post('/notices', newNotice);
+      await api.post('/notices', {
+        title,
+        message,
+        target_role: newNotice.target_role,
+      });
       setNewNotice({ title: '', message: '', target_role: 'ALL' });
       setFeedback({ type: 'success', text: 'Notice published and notifications sent.' });
       await loadAll();
     } catch (err) {
       setFeedback({ type: 'error', text: extractErrorMessage(err, 'Failed to publish notice.') });
+    } finally {
+      setPublishingNotice(false);
     }
   };
 
@@ -334,9 +349,10 @@ export const SettingsPage: React.FC = () => {
               </select>
               <button
                 type="submit"
-                className="px-3.5 py-2 bg-blue-700 text-white font-semibold rounded-lg whitespace-nowrap"
+                disabled={publishingNotice}
+                className="px-3.5 py-2 bg-blue-700 text-white font-semibold rounded-lg whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Publish
+                {publishingNotice ? 'Publishing...' : 'Publish'}
               </button>
             </div>
           </form>
