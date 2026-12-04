@@ -73,6 +73,12 @@ npm run build
 npm start
 ```
 
+## GitHub Pages
+
+The `Deploy to GitHub Pages` workflow builds the Vite frontend and deploys `dist` whenever changes are pushed to `main`. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**.
+
+GitHub Pages only hosts static files. The Express API and database must be hosted separately for login and data features to work; configure the frontend API URL for that backend before deploying.
+
 ## Future Enhancements
 
 - Multi-campus / multi-shift timetable support
