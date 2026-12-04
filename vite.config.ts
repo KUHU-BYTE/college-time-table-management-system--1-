@@ -6,7 +6,6 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: '/college-time-table-management-system--1-/',
     plugins: [
       react(),
       tailwindcss(),
