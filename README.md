@@ -77,7 +77,14 @@ npm start
 
 The `Deploy to GitHub Pages` workflow builds the Vite frontend and deploys `dist` whenever changes are pushed to `main`. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**.
 
-GitHub Pages only hosts static files. The Express API and database must be hosted separately for login and data features to work; configure the frontend API URL for that backend before deploying.
+GitHub Pages only hosts static files. The Express API and database must be hosted separately for login and data features to work.
+
+1. Deploy the Express server and database to a backend host that supports Node.js.
+2. In the repository's **Settings → Secrets and variables → Actions → Variables**, add `VITE_API_URL` with the backend API base URL, including `/api` (for example, `https://your-backend.example.com/api`).
+3. Set `CORS_ORIGIN` on the backend to the exact GitHub Pages origin (for example, `https://your-account.github.io`). Do not include the repository path or a trailing slash.
+4. Push a commit or manually run the **Deploy to GitHub Pages** workflow to rebuild the frontend with the API URL.
+
+For local development or a same-origin production deployment, leave `VITE_API_URL` blank; the frontend uses `/api`.
 
 ## Future Enhancements
 

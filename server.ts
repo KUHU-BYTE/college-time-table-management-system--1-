@@ -14,6 +14,22 @@ async function startServer() {
   const app = express();
   app.use(express.json({ limit: '2mb' }));
 
+  const allowedOrigin = process.env.CORS_ORIGIN?.trim();
+  app.use((req, res, next) => {
+    const origin = req.get('Origin');
+    if (allowedOrigin && origin === allowedOrigin) {
+      res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
+      res.setHeader('Vary', 'Origin');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+      if (req.method === 'OPTIONS') {
+        res.sendStatus(204);
+        return;
+      }
+    }
+    next();
+  });
+
   // Mount REST API routes
   app.use('/api', apiRouter);
 
