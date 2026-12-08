@@ -32,7 +32,7 @@ jobs:
         run: npm ci
       - name: Build frontend
         env:
-          VITE_API_URL: ${{ vars.VITE_API_URL }}
+          VITE_API_URL: ${{ vars.VITE_API_URL || 'https://college-timetable-api-mctl.onrender.com/api' }}
         run: npm run build
       - name: Add SPA route fallback
         run: cp dist/index.html dist/404.html
