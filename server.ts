@@ -6,7 +6,7 @@ import { createServer as createViteServer } from 'vite';
 import apiRouter from './server/routes/api.ts';
 import { initializeDatabase } from './server/utils/seed.ts';
 
-const PORT = Number(process.env.APP_PORT || 3000);
+const PORT = Number(process.env.PORT || process.env.APP_PORT || 3000);
 
 async function startServer() {
   await initializeDatabase();

@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: college-timetable-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MYSQL_HOST
+        sync: false
+      - key: MYSQL_PORT
+        value: 4000
+      - key: MYSQL_USER
+        sync: false
+      - key: MYSQL_PASSWORD
+        sync: false
+      - key: MYSQL_DATABASE
+        value: college_timetable_db
+      - key: MYSQL_SSL
+        value: true
+      - key: MYSQL_REQUIRED
+        value: true
+      - key: CORS_ORIGIN
+        sync: false

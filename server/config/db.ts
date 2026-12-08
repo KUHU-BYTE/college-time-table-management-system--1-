@@ -49,6 +49,7 @@ class DatabaseManager {
           user: process.env.MYSQL_USER || 'root',
           password: process.env.MYSQL_PASSWORD || '',
           database: mysqlDb,
+          ssl: process.env.MYSQL_SSL === 'true' ? {} : undefined,
           waitForConnections: true,
           connectionLimit: 10,
           queueLimit: 0,
@@ -61,6 +62,9 @@ class DatabaseManager {
         console.log(`Connected to MySQL database (${mysqlDb} at ${mysqlHost}).`);
         return;
       } catch (err) {
+        if (process.env.MYSQL_REQUIRED === 'true') {
+          throw err;
+        }
         console.warn(
           `MySQL connection failed (${err instanceof Error ? err.message : 'unknown error'}). Falling back to built-in SQLite database.`
         );

@@ -79,10 +79,18 @@ The `Deploy to GitHub Pages` workflow builds the Vite frontend and deploys `dist
 
 GitHub Pages only hosts static files. The Express API and database must be hosted separately for login and data features to work.
 
-1. Deploy the Express server and database to a backend host that supports Node.js.
-2. In the repository's **Settings → Secrets and variables → Actions → Variables**, add `VITE_API_URL` with the backend API base URL, including `/api` (for example, `https://your-backend.example.com/api`).
-3. Set `CORS_ORIGIN` on the backend to the exact GitHub Pages origin (for example, `https://your-account.github.io`). Do not include the repository path or a trailing slash.
-4. Push a commit or manually run the **Deploy to GitHub Pages** workflow to rebuild the frontend with the API URL.
+### Free preview setup (Render + TiDB Cloud)
+
+The repository includes a Render Blueprint for a free API service. Render free services sleep when idle and their local files are temporary, so the Blueprint requires an external MySQL-compatible database rather than the local SQLite fallback.
+
+1. Create a free MySQL-compatible TiDB Cloud Starter cluster. Create a database named `college_timetable_db` and run `database/college_timetable_db.sql` against it to create and seed the tables.
+2. In Render, choose **New → Blueprint**, connect this repository, and deploy its `render.yaml`. Enter the TiDB host, username, and password when prompted. Keep the port at `4000`; the Blueprint enables TLS and requires MySQL so a database connection error stops startup instead of silently using temporary SQLite.
+3. After the Render service is live, copy its `onrender.com` URL. In GitHub, open **Settings → Secrets and variables → Actions → Variables** and add:
+   - `VITE_API_URL`: `https://your-render-service.onrender.com/api`
+4. In Render, set `CORS_ORIGIN` to the exact GitHub Pages origin (for example, `https://kuhu-byte.github.io`). Do not include the repository path or a trailing slash.
+5. Push a commit or manually run the **Deploy to GitHub Pages** workflow to rebuild the frontend with the API URL.
+
+The first request after the free API service has been idle may take about a minute while it wakes. TiDB stores application data separately from the API service's temporary filesystem. Never put database credentials in GitHub variables used by the frontend.
 
 For local development or a same-origin production deployment, leave `VITE_API_URL` blank; the frontend uses `/api`.
 
